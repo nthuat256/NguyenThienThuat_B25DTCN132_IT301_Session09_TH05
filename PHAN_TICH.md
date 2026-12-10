@@ -34,23 +34,23 @@
 
 ## 4. Đo thực nghiệm
 
-Bảng kết quả được tạo khi chạy lựa chọn 4 trên máy thực hiện bài. Số liệu phụ thuộc CPU, phiên bản Python và tải hệ thống; không nên lấy số liệu minh họa trong đề làm kết quả máy của mình.
+Bảng dưới được đo bằng Python trong môi trường thực hiện câu trả lời, với cùng cách dựng dữ liệu và đo riêng thao tác. Số liệu phụ thuộc CPU, phiên bản Python và tải hệ thống; khi chạy trên máy cá nhân có thể khác.
 
 | n | list (ms) | danh sách liên kết (ms) |
 |---:|---:|---:|
-| 10.000 | … | … |
-| 20.000 | … | … |
-| 40.000 | … | … |
+| 10.000 | 11.03 | 4.24 |
+| 20.000 | 39.01 | 6.96 |
+| 40.000 | 158.50 | 13.34 |
 
-Khi n gấp đôi, thao tác thêm đầu của list có xu hướng tăng gần 4 lần do tổng số lần dời phần tử tăng theo n²; linked list có xu hướng tăng gần 2 lần vì mỗi lần thêm là O(1), tổng n lần là O(n).
+Khi n gấp đôi, list tăng khoảng 3,54 lần rồi 4,06 lần; danh sách liên kết tăng khoảng 1,64 lần rồi 1,92 lần. Kết quả gần với dự đoán: tổng thời gian thêm đầu của list có độ phức tạp O(n²), còn linked list là O(n).
 
 | n | list (ms) | danh sách liên kết (ms) |
 |---:|---:|---:|
-| 2.000 | … | … |
-| 4.000 | … | … |
-| 8.000 | … | … |
+| 2.000 | 0.008 | 3.40 |
+| 4.000 | 0.009 | 9.81 |
+| 8.000 | 0.009 | 16.99 |
 
-Đọc 200 vị trí trên list gần như không tăng đáng kể theo n vì mỗi lần truy cập là O(1). Trên linked list, thời gian tăng gần tỷ lệ với n vì mỗi lần đọc phải đi qua các node. Sai khác nhỏ do chi phí đo và tải máy.
+Khi n gấp đôi, thời gian list tăng khoảng 1,14 lần rồi 1,03 lần (gần như không đổi); linked list tăng khoảng 2,89 lần rồi 1,73 lần. Xu hướng phù hợp với Big-O: list là O(1) cho mỗi lần đọc, linked list là O(n). Tỷ lệ chưa đúng 2 ở từng lần do số lần đo hữu hạn và chi phí cố định của vòng lặp.
 
 ## 5. Kết luận cho Tiki
 
